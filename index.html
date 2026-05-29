@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TN Today — Tamil Nadu News Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #B91C1C;
+      --red-dark: #7F1D1D;
+      --red-light: #FEE2E2;
+      --text: #1a1a1a;
+      --text-muted: #555;
+      --text-faint: #888;
+      --bg: #f4f4f0;
+      --card: #ffffff;
+      --border: #e0ddd5;
+      --blue-bg: #DBEAFE;
+      --blue-text: #1D4ED8;
+      --green-bg: #DCFCE7;
+      --green-text: #15803D;
+      --yellow-bg: #FEF9C3;
+      --yellow-text: #B45309;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HEADER ── */
+    .top-bar {
+      background: var(--red-dark);
+      color: #FCA5A5;
+      text-align: center;
+      font-size: 12px;
+      padding: 5px 16px;
+      letter-spacing: 0.6px;
+    }
+
+    header {
+      background: var(--red);
+      color: white;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    header .site-name {
+      font-family: 'Merriweather', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header .site-name span {
+      font-size: 12px;
+      font-weight: 400;
+      display: block;
+      opacity: 0.8;
+      font-family: 'Source Sans 3', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    header .date {
+      font-size: 12px;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--card);
+      border-bottom: 2px solid var(--red);
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    nav a {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--red); }
+    nav a.active { color: var(--red); border-bottom-color: var(--red); }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+    }
+
+    /* ── FEATURED ── */
+    .featured {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .featured-banner {
+      background: linear-gradient(135deg, #991B1B 0%, #B45309 100%);
+      height: 210px;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #EF4444;
+      color: white;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .featured-banner-title {
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .featured-body { padding: 18px 20px; }
+
+    .featured-body h2 {
+      font-family: 'Merriweather', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .featured-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .meta {
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-top: 10px;
+    }
+
+    /* ── SECTION HEADING ── */
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      border-left: 3px solid var(--red);
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* ── ARTICLE CARDS ── */
+    .articles { display: flex; flex-direction: column; gap: 12px; }
+
+    .article-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .article-card:hover {
+      border-color: #ccc;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .art-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .art-icon.pol { background: var(--red-light); }
+    .art-icon.mov { background: var(--blue-bg); }
+    .art-icon.spo { background: var(--green-bg); }
+    .art-icon.cul { background: var(--yellow-bg); }
+    .art-icon.biz { background: #F3E8FF; }
+
+    .article-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+
+    .article-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+
+    .widget {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .widget h4 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-faint);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0ede6;
+    }
+
+    .trend-item:last-child { border-bottom: none; }
+
+    .trend-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--red);
+      min-width: 26px;
+      line-height: 1.2;
+      font-family: 'Merriweather', serif;
+    }
+
+    .trend-item p {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text);
+      padding-top: 2px;
+    }
+
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .pill {
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .pill:hover { background: var(--red-light); color: var(--red); border-color: #FECACA; }
+
+    .about-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ── AD PLACEHOLDER ── */
+    .ad-box {
+      background: #f9f7f2;
+      border: 1px dashed #d0cdc5;
+      border-radius: 8px;
+      height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-faint);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    .ad-box span { font-size: 20px; margin-bottom: 4px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--red-dark);
+      color: #FCA5A5;
+      text-align: center;
+      font-size: 12px;
+      padding: 18px 16px;
+      margin-top: 8px;
+      line-height: 1.8;
+    }
+
+    footer a { color: #FDA4AF; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 660px) {
+      .wrapper { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">🔴 LIVE — Tamil Nadu's trusted source for news, politics, cinema & culture</div>
+
+  <header>
+    <div class="site-name">
+      TN Today
+      <span>Tamil Nadu News Portal</span>
+    </div>
+    <div class="date">
+      Friday, May 29, 2026<br>
+      தமிழ்நாடு செய்திகள்
+    </div>
+  </header>
+
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Politics</a>
+    <a href="#">Movies</a>
+    <a href="#">Sports</a>
+    <a href="#">Culture</a>
+    <a href="#">Business</a>
+    <a href="#">Education</a>
+    <a href="#">About</a>
+  </nav>
+
+  <div class="wrapper">
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- FEATURED -->
+      <div class="featured">
+        <div class="featured-banner">
+          <div>
+            <div class="badge">Breaking</div>
+            <div class="featured-banner-title">Tamil Nadu Assembly Session — Key Bills Passed Today</div>
+          </div>
+        </div>
+        <div class="featured-body">
+          <h2>State government passes major infrastructure and education reform bills in Chennai assembly</h2>
+          <p>
+            In a landmark session held today, the Tamil Nadu assembly passed two major bills focusing on rural
+            infrastructure development and free higher education for students from low-income families across the state.
+            Opposition parties raised concerns over budget allocation.
+          </p>
+          <div class="meta">May 29, 2026 &nbsp;·&nbsp; Politics &nbsp;·&nbsp; 3 min read</div>
+        </div>
+      </div>
+
+      <!-- LATEST ARTICLES -->
+      <div class="section-title">Latest Articles</div>
+
+      <div class="articles">
+
+        <div class="article-card">
+          <div class="art-icon mov">🎬</div>
+          <div>
+            <h3>Rajinikanth's new film begins shooting in Madurai — massive fan following outside sets</h3>
+            <p>Thousands of fans gathered outside the Madurai location as the superstar's highly anticipated film officially began its shoot this week.</p>
+            <div class="meta">May 29, 2026 &nbsp;·&nbsp; Cinema</div>
+          </div>
+        </div>
+
+        <div class="article-card">
+          <div class="art-icon pol">🏛️</div>
+          <div>
+            <h3>DMK announces new welfare schemes for farmers ahead of local body elections</h3>
+            <p>Chief Minister announced a new loan waiver scheme for small farmers covering 14 districts in Tamil Nadu, with ₹2,000 crore allocated.</p>
+            <div class="meta">May 28, 2026 &nbsp;·&nbsp; Politics</div>
+          </div>
+        </div>
+
+        <div class="article-card">
+          <div class="art-icon spo">🏏</div>
+          <div>
+            <h3>Chennai Super Kings win IPL 2026 in dramatic super over finish against Mumbai Indians</h3>
+            <p>Dhoni's side clinched their 6th IPL title in a nail-biting final played at the Chepauk stadium in front of a packed crowd.</p>
+            <div class="meta">May 27, 2026 &nbsp;·&nbsp; Sports</div>
+          </div>
+        </div>
+
+        <div class="article-card">
+          <div class="art-icon cul">🎭</div>
+          <div>
+            <h3>Pongal festival preparations begin early in Thanjavur — traditional art forms revived</h3>
+            <p>This year's Pongal celebrations are set to be extra special with the state government funding local Kolam and Bharatanatyam showcases.</p>
+            <div class="meta">May 27, 2026 &nbsp;·&nbsp; Culture</div>
+          </div>
+        </div>
+
+        <div class="article-card">
+          <div class="art-icon biz">📈</div>
+          <div>
+            <h3>Chennai emerges as India's top IT hub — 40,000 new jobs expected by end of 2026</h3>
+            <p>Several major tech companies including TCS, Infosys and HCL have announced massive expansion plans for their Chennai campuses.</p>
+            <div class="meta">May 26, 2026 &nbsp;·&nbsp; Business</div>
+          </div>
+        </div>
+
+        <div class="article-card">
+          <div class="art-icon mov">🎵</div>
+          <div>
+            <h3>AR Rahman announces world tour — Chennai concert tickets sold out in 2 hours</h3>
+            <p>The Oscar-winning composer announced his first solo world tour in over a decade, with the Chennai leg already fully booked.</p>
+            <div class="meta">May 25, 2026 &nbsp;·&nbsp; Cinema</div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="widget">
+        <h4>Trending Now</h4>
+        <div class="trend-item"><div class="trend-num">1</div><p>Assembly session — new bills</p></div>
+        <div class="trend-item"><div class="trend-num">2</div><p>CSK IPL 2026 champions</p></div>
+        <div class="trend-item"><div class="trend-num">3</div><p>Rajinikanth new film shoot</p></div>
+        <div class="trend-item"><div class="trend-num">4</div><p>Farmer loan waiver scheme</p></div>
+        <div class="trend-item"><div class="trend-num">5</div><p>AR Rahman world tour</p></div>
+      </div>
+
+      <div class="widget">
+        <h4>Browse Topics</h4>
+        <div class="cat-pills">
+          <span class="pill">Politics</span>
+          <span class="pill">Movies</span>
+          <span class="pill">Sports</span>
+          <span class="pill">Culture</span>
+          <span class="pill">Business</span>
+          <span class="pill">Education</span>
+          <span class="pill">Weather</span>
+          <span class="pill">Crime</span>
+          <span class="pill">Health</span>
+          <span class="pill">Technology</span>
+        </div>
+      </div>
+
+      <!-- AD PLACEHOLDER -->
+      <div class="widget">
+        <h4>Advertisement</h4>
+        <div class="ad-box">
+          <span>📢</span>
+          Your Google AdSense Ad Here
+        </div>
+      </div>
+
+      <div class="widget">
+        <h4>About TN Today</h4>
+        <p class="about-text">
+          TN Today covers Tamil Nadu's latest news — politics, cinema, sports, and culture —
+          for readers across the state and around the world. We publish fresh articles daily.
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <footer>
+    <div>© 2026 TN Today &nbsp;·&nbsp; Tamil Nadu News Portal</div>
+    <div style="margin-top:4px">
+      <a href="#">Home</a> &nbsp;·&nbsp;
+      <a href="#">Politics</a> &nbsp;·&nbsp;
+      <a href="#">Movies</a> &nbsp;·&nbsp;
+      <a href="#">Sports</a> &nbsp;·&nbsp;
+      <a href="#">About</a> &nbsp;·&nbsp;
+      <a href="#">Contact</a>
+    </div>
+    <div style="margin-top:6px;opacity:0.7">Made with ❤️ in Tamil Nadu</div>
+  </footer>
+
+</body>
+</html>
